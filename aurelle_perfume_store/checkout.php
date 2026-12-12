@@ -1,0 +1,11 @@
+<?php
+session_start();
+$items=[1=>['Noir Élixir',2499],2=>['Rose Velour',2199],3=>['Citrus Muse',1899],4=>['Velvet Oud',2999]];
+$total=0;foreach(($_SESSION['cart']??[]) as $id=>$qty)if(isset($items[$id]))$total+=$items[$id][1]*$qty;
+$success=false;$error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){
+ $name=trim($_POST['name']??'');$email=filter_var($_POST['email']??'',FILTER_VALIDATE_EMAIL);$phone=trim($_POST['phone']??'');$address=trim($_POST['address']??'');
+ if(!$name||!$email||!$phone||!$address||$total<=0)$error='Please complete all fields and make sure your bag is not empty.';
+ else {$order=['name'=>$name,'email'=>$email,'phone'=>$phone,'address'=>$address,'total'=>$total,'items'=>$_SESSION['cart'],'created'=>date('c')];file_put_contents(__DIR__.'/orders.txt',json_encode($order).PHP_EOL,FILE_APPEND|LOCK_EX);$_SESSION['cart']=[];$success=true;}
+}
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout — AURÉLLE</title><link rel="stylesheet" href="assets/style.css"></head><body><header class="nav"><a class="logo" href="index.php">AURÉLLE<span>.</span></a></header><main class="checkout"><p class="eyebrow">ALMOST YOURS</p><h1>Checkout<span>.</span></h1><?php if($success):?><h2>Thank you, your order has been received.</h2><p>We have saved your order details. This demo store does not process online payments.</p><a class="button" href="index.php">BACK TO HOME</a><?php else:?><?php if($error):?><p class="error"><?=htmlspecialchars($error)?></p><?php endif;?><p class="muted">Order total: <strong>₹<?=number_format($total)?></strong></p><form method="post" class="checkout-form"><input name="name" placeholder="Full name" required><input type="email" name="email" placeholder="Email address" required><input name="phone" placeholder="Phone number" required><textarea name="address" placeholder="Full delivery address" required></textarea><button class="button" type="submit">PLACE DEMO ORDER ↗</button></form><?php endif;?></main><footer><a class="logo" href="index.php">AURÉLLE<span>.</span></a><small>© <?=date('Y')?> AURÉLLE</small></footer></body></html>

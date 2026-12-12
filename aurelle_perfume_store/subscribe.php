@@ -1,0 +1,4 @@
+<?php
+$email=filter_var($_POST['email']??'',FILTER_VALIDATE_EMAIL);
+if($email){file_put_contents(__DIR__.'/subscribers.txt',$email.PHP_EOL,FILE_APPEND|LOCK_EX);$message='You are on the list. Thank you!';}else{$message='Please enter a valid email address.';}
+?><!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="assets/style.css"><title>Newsletter — AURÉLLE</title></head><body><main class="cart-page"><p class="eyebrow">AURÉLLE NEWSLETTER</p><h1><?=htmlspecialchars($message)?></h1><a class="button" href="index.php">BACK TO HOME ↗</a></main></body></html>
