@@ -2,8 +2,8 @@
 session_start();
 $products = [
  ['id'=>1,'name'=>'Noir Élixir','type'=>'Woody · Amber','price'=>2499,'old'=>3299,'tag'=>'BESTSELLER','desc'=>'A bold, magnetic scent with warm amber and cedarwood.','image'=>'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85'],
- ['id'=>2,'name'=>'Rose Velour','type'=>'Floral · Musk','price'=>2199,'old'=>2799,'tag'=>'NEW ARRIVAL','desc'=>'Soft rose petals meet creamy musk for effortless elegance.','image'=>'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=85'],
- ['id'=>3,'name'=>'Citrus Muse','type'=>'Fresh · Citrus','price'=>1899,'old'=>2399,'tag'=>'EVERYDAY LUXE','desc'=>'Bright bergamot and mandarin with a clean, lasting finish.','image'=>'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=900&q=85'],
+ ['id'=>2,'name'=>'Rose Velour','type'=>'Florall · Musk','price'=>2199,'old'=>2799,'tag'=>'NEW ARRIVAL','desc'=>'Soft rose petals meet creamy musk for effortless elegance.','image'=>'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=85'],
+ ['id'=>3,'name'=>'Citrus Muse','type'=>'Freshh · Citrus','price'=>1999,'old'=>2399,'tag'=>'EVERYDAY LUXE','desc'=>'Bright bergamot and mandarin with a clean, lasting finish.','image'=>'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=900&q=85'],
  ['id'=>4,'name'=>'Velvet Oud','type'=>'Oud · Spicy','price'=>2999,'old'=>3699,'tag'=>'LIMITED EDITION','desc'=>'Rich oud, saffron and smooth woods; made to leave a trace.','image'=>'https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=900&q=85']
 ];
 if (!isset($_SESSION['cart'])) $_SESSION['cart'] = [];
